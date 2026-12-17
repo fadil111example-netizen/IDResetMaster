@@ -1,0 +1,7 @@
+// Top-level build file. Plugins are declared here and applied per-module.
+// AGP 7.3.1 is the newest plugin line that runs on Gradle 7.4.x, which is the
+// Gradle version shipped by on-device/embedded builders. It still supports the
+// `namespace` DSL and JDK 11.
+plugins {
+    id 'com.android.application' version '7.3.1' apply false
+}

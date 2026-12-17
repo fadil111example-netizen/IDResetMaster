@@ -1,0 +1,77 @@
+name: Build APK
+
+# Builds a debug APK on every push / pull request / manual run and uploads it
+# as a downloadable artifact named "app-debug". Build logs are also uploaded
+# on failure so they can be inspected / shared.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Assemble debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      # The Android SDK command-line tools (sdkmanager) shipped with the
+      # runners require JDK 17 or newer. Install JDK 17 FIRST so the SDK setup
+      # step below can run. (With JDK 11 sdkmanager aborts with
+      # "This tool requires JDK 17 or later".)
+      - name: Set up JDK 17 (for Android SDK tools)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-33 build-tools;33.0.2'
+
+      # AGP 7.3.1 + Gradle 7.4.2 must build on JDK 11, so switch JAVA_HOME
+      # back to 11 before invoking Gradle. The last setup-java wins.
+      - name: Set up JDK 11 (for the Gradle build)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      # Restores/saves the Gradle dependency cache. This action is provided by
+      # the gradle org, so it is available without touching the repository.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Verify Java version used by Gradle
+        run: java -version
+
+      # NOTE: this step is intentionally run SEPARATELY (and on its own without
+      # `set -e` aborting early) so that the full Gradle output is written to a
+      # file even when the build fails.
+      - name: Build debug APK
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon assembleDebug --stacktrace 2>&1 | tee build-output.log
+
+      # Always upload whatever the build produced. On failure: build-output.log
+      # (so you can download it and share the exact error). On success: the APK.
+      - name: Upload build output / APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-result
+          path: |
+            build-output.log
+            app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+          retention-days: 30

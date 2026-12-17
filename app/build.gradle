@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.khusus.deviceidreset'
+    compileSdk 33
+    buildToolsVersion '33.0.2'
+
+    defaultConfig {
+        applicationId "com.khusus.deviceidreset"
+        minSdk 21
+        targetSdk 33
+        versionCode 1
+        versionName "1.0.0"
+        resConfigs "en", "in"
+        vectorDrawables { useSupportLibrary true }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // AGP 7.3 runs on JDK 11, so compile to Java 11 bytecode.
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.core:core:1.10.1'
+}
+
+// Kotlin 1.8 merged the contents of kotlin-stdlib-jdk7/jdk8 into kotlin-stdlib.
+// When the transitive graph pulls both a newer kotlin-stdlib (e.g. 1.8.10,
+// dragged in by appcompat/material) AND an older kotlin-stdlib-jdk7/jdk8
+// (e.g. 1.6.0, dragged in by constraintlayout), those classes exist twice and
+// :app:checkDebugDuplicateClasses fails with:
+//   Duplicate class kotlin.collections.jdk8.CollectionsJDK8Kt ...
+// Aligning the whole Kotlin family to one version makes the two artifacts
+// merge cleanly instead of clashing.
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.jetbrains.kotlin' &&
+                details.requested.name.startsWith('kotlin-stdlib')) {
+            details.useVersion '1.8.10'
+        }
+    }
+}
+

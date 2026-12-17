@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.IDResetMaster" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/neon_cyan</item>
+        <item name="colorOnPrimary">@color/bg_deep</item>
+        <item name="colorSecondary">@color/neon_violet</item>
+        <item name="colorOnSecondary">@color/bg_deep</item>
+        <item name="colorSurface">@color/bg_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorError">@color/neon_red</item>
+        <item name="android:colorBackground">@color/bg_deep</item>
+        <item name="android:windowBackground">@color/bg_deep</item>
+        <item name="android:statusBarColor">@color/bg_deep</item>
+        <item name="android:navigationBarColor">@color/bg_deep</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="materialAlertDialogTheme">@style/Theme.IDResetMaster.Dialog</item>
+    </style>
+
+    <style name="Theme.IDResetMaster.Splash" parent="Theme.IDResetMaster">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+    </style>
+
+    <style name="Theme.IDResetMaster.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/bg_surface_high</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorPrimary">@color/neon_cyan</item>
+    </style>
+
+    <style name="TextH1">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_h1</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextH2">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_h2</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextBody">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+
+    <style name="TextLabel">
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">@dimen/text_label</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextMono">
+        <item name="android:textColor">@color/neon_cyan</item>
+        <item name="android:textSize">@dimen/text_mono</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="Widget.IDResetMaster.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:layout_height">@dimen/btn_height</item>
+        <item name="backgroundTint">@color/neon_cyan</item>
+        <item name="android:textColor">@color/bg_deep</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="iconTint">@color/bg_deep</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.IDResetMaster.Button.Ghost" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="strokeColor">@color/bg_stroke</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.IDResetMaster.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/bg_surface</item>
+        <item name="cardCornerRadius">@dimen/radius_md</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/bg_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="contentPadding">@dimen/space_md</item>
+    </style>
+
+</resources>

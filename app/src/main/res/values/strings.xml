@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ID Reset Master</string>
+    <string name="app_tagline">Root Device ID Reset Engine</string>
+
+    <string name="splash_loading">Menyiapkan engine\u2026</string>
+    <string name="splash_checking">Memeriksa akses root\u2026</string>
+
+    <string name="title_dashboard">Device ID Control</string>
+    <string name="subtitle_dashboard">Reset total semua identifier perangkat</string>
+
+    <string name="status_root_ok">ROOT AKTIF</string>
+    <string name="status_root_ok_desc">SuShell siap \u2014 hak istimewa penuh tersedia</string>
+    <string name="status_root_granted">IZIN ROOT DIBERIKAN</string>
+    <string name="status_root_denied">IZIN ROOT DITOLAK</string>
+    <string name="status_root_denied_desc">Buka aplikasi SuperSU / Magisk lalu izinkan akses root untuk ID Reset Master.</string>
+    <string name="status_no_root_title">PERANGKAT BELUM ROOT</string>
+    <string name="status_no_root_desc">Aplikasi ini dirancang khusus untuk perangkat yang sudah di-root (Magisk, KernelSU, SuperSU, atau ROM virtual seperti VMOS / Virtual Master yang sudah di-root).</string>
+
+    <string name="card_android_id">Android ID</string>
+    <string name="card_serial">Serial Number</string>
+    <string name="card_gsf">GSF ID (Google Services)</string>
+    <string name="card_imei">IMEI</string>
+    <string name="card_mac_wifi">MAC Wi-Fi</string>
+    <string name="card_mac_bt">MAC Bluetooth</string>
+    <string name="card_build_fp">Build Fingerprint</string>
+    <string name="card_build_serial">Build Serial</string>
+    <string name="card_boot_id">Boot ID</string>
+    <string name="value_unknown">Tidak tersedia</string>
+    <string name="value_hidden">Disembunyikan oleh sistem</string>
+    <string name="label_current">Sekarang</string>
+    <string name="label_new">Baru</string>
+
+    <string name="btn_reset_now">RESET TOTAL SEKARANG</string>
+    <string name="btn_refresh">Muat Ulang ID</string>
+    <string name="btn_copy">Salin semua ID</string>
+    <string name="btn_export">Ekspor laporan</string>
+    <string name="btn_reboot">Reboot perangkat</string>
+    <string name="btn_backup">Backup ID asli</string>
+    <string name="btn_restore">Pulihkan ID asli</string>
+    <string name="btn_advance">Mode Lanjutan</string>
+    <string name="btn_check_root">Periksa Root Lagi</string>
+    <string name="btn_open_settings">Buka Pengaturan Root</string>
+    <string name="btn_close">Tutup</string>
+
+    <string name="adv_title">Mode Lanjutan</string>
+    <string name="adv_wipe_gsf">Bersihkan data Google Services Framework</string>
+    <string name="adv_wipe_gsf_desc">Menghapus database GSF agar Google Play menganggap perangkat baru (perlu reboot).</string>
+    <string name="adv_reset_props">Reset system properties (resetprop)</string>
+    <string name="adv_reset_props_desc">Menulis ulang ro.serialno, ro.boot.serialno, ro.product.* bila memungkinkan.</string>
+    <string name="adv_wipe_adid">Bersihkan Advertising ID</string>
+    <string name="adv_wipe_accounts">Putuskan akun Google (hati-hati)</string>
+    <string name="adv_full_sweep">Deep Sweep (semua di atas)</string>
+    <string name="adv_apply">TERAPKAN</string>
+    <string name="adv_warn">Peringatan: tindakan pada mode lanjutan bersifat permanen.</string>
+
+    <string name="toast_reset_started">Reset total dimulai\u2026</string>
+    <string name="toast_reset_success">Reset total berhasil \u2014 ID perangkat telah diperbarui</string>
+    <string name="toast_reset_failed">Sebagian ID gagal diubah, lihat log</string>
+    <string name="toast_no_root">Tidak ada akses root</string>
+    <string name="toast_copied">Semua ID disalin ke clipboard</string>
+    <string name="toast_reboot_confirm">Perangkat akan di-reboot untuk menerapkan perubahan.</string>
+    <string name="toast_need_reboot">Beberapa perubahan butuh reboot untuk aktif sepenuhnya.</string>
+
+    <string name="log_title">Log Operasi</string>
+    <string name="log_empty">Belum ada operasi.</string>
+
+    <string name="confirm_reset_title">Konfirmasi Reset Total</string>
+    <string name="confirm_reset_msg">Semua identifier perangkat akan diganti dengan nilai baru yang acak-aman: Android ID, Serial, GSF ID, IMEI, MAC Wi-Fi, MAC Bluetooth, dan Build properties.\n\nID asli Anda akan otomatis di-backup terlebih dahulu. Lanjutkan?</string>
+    <string name="confirm_yes">YES, RESET TOTAL</string>
+    <string name="confirm_no">Batal</string>
+
+    <string name="confirm_reboot_title">Konfirmasi Reboot</string>
+    <string name="confirm_reboot_msg">Sistem perlu dinyalakan ulang agar semua perubahan ID diterapkan sepenuhnya. Reboot sekarang?</string>
+    <string name="confirm_reboot_yes">Reboot sekarang</string>
+
+    <string name="progress_preparing">Menyiapkan\u2026</string>
+    <string name="progress_backup">Mem-backup ID asli\u2026</string>
+    <string name="progress_generating">Membuat ID baru\u2026</string>
+    <string name="progress_android_id">Menulis Android ID\u2026</string>
+    <string name="progress_gsf">Menulis GSF ID\u2026</string>
+    <string name="progress_imei">Menulis IMEI\u2026</string>
+    <string name="progress_mac">Menulis MAC address\u2026</string>
+    <string name="progress_build">Menulis Build properties\u2026</string>
+    <string name="progress_finalizing">Finalisasi\u2026</string>
+    <string name="progress_done">Selesai</string>
+
+    <string name="result_title">Hasil Reset</string>
+    <string name="result_success_count">%1$d dari %2$d item berhasil direset</string>
+    <string name="reboot_required_note">Reboot disarankan agar perubahan diterapkan sepenuhnya.</string>
+
+    <string name="important_note">Catatan: hasil dapat berbeda tergantung ROM. Beberapa identifier (seperti IMEI) dilindungi sistem pada ROM tertentu; aplikasi mencoba semua jalur yang tersedia.</string>
+
+    <string name="virtual_master_hint">Kompatibel dengan VMOS, Virtual Master, VPhoneGaGa, dan ROM virtual lain yang sudah di-root.</string>
+
+    <string name="no_root_title">Aplikasi Ini Hanya Untuk Perangkat Root</string>
+    <string name="no_root_body">ID Reset Master membutuhkan akses superuser untuk menulis langsung ke basis data perangkat.\n\nCara mendapatkan root:\n\u2022 Instal Magisk (cara paling umum &amp; paling aman)\n\u2022 Gunakan ROM/kernel khusus yang menyertakan root\n\u2022 Di emulator/virtual: pakai image root (VMOS Pro, Virtual Master dengan mode root)\n\nSetelah perangkat di-root, buka kembali aplikasi ini.</string>
+
+    <string name="permfile_title">Izin penyimpanan</string>
+    <string name="cd_logo">Logo ID Reset Master</string>
+    <string name="version_label">v%1$s \u2022 root engine</string>
+</resources>
